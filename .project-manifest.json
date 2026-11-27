@@ -1,0 +1,46 @@
+{
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "league",
+      "path": "internal/league",
+      "responsibility": "现场时轴、拍摄与展览规则"
+    },
+    {
+      "id": "transport",
+      "path": "internal/site",
+      "responsibility": "HTTP 请求和内置静态服务"
+    },
+    {
+      "id": "screen",
+      "path": "internal/site/web",
+      "responsibility": "现场相机、接触印样、展览以及交互状态"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "field",
+      "name": "运行一局并拍摄",
+      "entry": "运行一局并拍摄",
+      "success": "地点、气象与当前可见主体驱动评分",
+      "failure": "拒绝拍摄离场主体",
+      "module_ids": [
+        "league",
+        "transport",
+        "screen"
+      ]
+    },
+    {
+      "id": "exhibit",
+      "name": "编辑展览并交卷",
+      "entry": "编辑展览并交卷",
+      "success": "按作品分及任务加分结算",
+      "failure": "交卷后等待等动作被拒绝",
+      "module_ids": [
+        "league",
+        "transport",
+        "screen"
+      ]
+    }
+  ]
+}

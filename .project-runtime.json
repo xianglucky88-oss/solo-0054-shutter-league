@@ -1,0 +1,11 @@
+{
+  "language": "Go 1.22+, JavaScript",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".go",
+    ".js"
+  ],
+  "build_command": "go build -o bin/shutter-league .",
+  "run_command": "go run .",
+  "testing": "deferred"
+}
