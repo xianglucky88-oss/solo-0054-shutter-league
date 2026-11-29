@@ -25,5 +25,6 @@ async function act(action) {
 byId('wait').onclick = () => act({kind:'wait'});
 byId('reset').onclick = () => act({kind:'reset'});
 byId('submit').onclick = () => act({kind:'submit'});
+byId('camera').elements.lens.addEventListener('change', () => { if (state) render(); });
 try { state = await api('/api/game'); render(); }
 catch (error) { byId('error').textContent = error.message; }

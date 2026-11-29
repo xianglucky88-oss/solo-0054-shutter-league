@@ -17,6 +17,10 @@ func (g *Game) shoot(target string, camera Settings) error {
 		if appearance.Subject.ID != target {
 			continue
 		}
+		_, foreground := sceneAt(g.turn, g.place)
+		if visibilityFor(appearance, lens, foreground, weatherAt(g.turn).Haze).blocked() {
+			return errors.New("the subject is completely hidden by the foreground")
+		}
 		g.photos = append(g.photos, makePhoto(len(g.photos)+1, g.turn, g.place, appearance, lens, camera))
 		g.frames--
 		g.turn++
