@@ -4,8 +4,10 @@
 <header><h1>Shutter League</h1><button id="reset">New heat</button></header>
 <main>
   <p id="status" role="status"></p><p id="error" role="alert"></p>
+  <section id="submission-panel" aria-live="polite" hidden></section>
   <section aria-label="Field view"><h2 id="location"></h2><div id="subjects" class="cards"></div><div id="places"></div><button id="wait">Wait one turn</button></section>
   <section aria-labelledby="camera-title"><h2 id="camera-title">Camera</h2><form id="camera"><label>Lens <select name="lens"></select></label><label>Shutter <select name="shutter"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><label>Gain <select name="gain"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></form></section>
   <section><h2>Contact sheet</h2><p id="slots"></p><div id="photos" class="cards"></div></section>
-  <section><h2>Exhibition</h2><ul id="assignments"></ul><button id="submit">Submit exhibition</button><p id="result" aria-live="polite"></p></section>
+  <section><h2>Exhibition</h2><ul id="assignments"></ul><button id="submit">Submit exhibition</button><p id="confirm-note" role="note"></p><p id="result" aria-live="polite"></p></section>
+  <section id="standings-section" aria-labelledby="standings-title"><h2 id="standings-title">League standings</h2><ol id="standings"></ol><div id="history"></div></section>
 </main><script type="module" src="main.js"></script></html>
