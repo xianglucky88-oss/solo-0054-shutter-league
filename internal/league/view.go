@@ -12,7 +12,10 @@ type View struct {
 	Encounters  []Appearance `json:"encounters"`
 	Photos      []Photo      `json:"photos"`
 	Exhibits    []int        `json:"exhibits"`
+	Works       []Work       `json:"works"`
+	Slots       int          `json:"slots"`
 	Assignments []Assignment `json:"assignments"`
+	Preview     *Preview     `json:"preview,omitempty"`
 	Result      *Result      `json:"result,omitempty"`
 }
 
@@ -27,13 +30,32 @@ func (g *Game) view() View {
 	if g.turn < maxTurns && !g.submitted {
 		visible = encounters(g.turn, g.place)
 	}
-	selected := make([]Photo, 0, len(g.exhibits))
-	for _, id := range g.exhibits {
-		selected = append(selected, g.photos[id-1])
+	selected := photosForWorks(g.exhibits, g.photos)
+	assignments := evaluateAssignments(selected)
+	var preview *Preview
+	if g.preview != nil {
+		copied := *g.preview
+		preview = &copied
 	}
-	view := View{g.turn, maxTurns, g.frames, daylight(g.turn, g.place), g.place, weatherAt(g.turn), locations, lenses, visible, append([]Photo{}, g.photos...), append([]int{}, g.exhibits...), evaluateAssignments(selected), nil}
+	view := View{
+		Turn:        g.turn,
+		Turns:       maxTurns,
+		Frames:      g.frames,
+		Light:       daylight(g.turn, g.place),
+		Place:       g.place,
+		Weather:     weatherAt(g.turn),
+		Locations:   locations,
+		Lenses:      lenses,
+		Encounters:  visible,
+		Photos:      append([]Photo{}, g.photos...),
+		Exhibits:    exhibitPhotoIDs(g.exhibits),
+		Works:       decorateWorks(g.exhibits, g.photos),
+		Slots:       exhibitionSlots,
+		Assignments: assignments,
+		Preview:     preview,
+	}
 	if g.submitted {
-		result := judge(selected, view.Assignments)
+		result := judgeWorks(g.exhibits, g.photos, assignments)
 		view.Result = &result
 	}
 	return view

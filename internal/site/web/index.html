@@ -7,5 +7,7 @@
   <section aria-label="Field view"><h2 id="location"></h2><div id="subjects" class="cards"></div><div id="places"></div><button id="wait">Wait one turn</button></section>
   <section aria-labelledby="camera-title"><h2 id="camera-title">Camera</h2><form id="camera"><label>Lens <select name="lens"></select></label><label>Shutter <select name="shutter"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><label>Gain <select name="gain"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></form></section>
   <section><h2>Contact sheet</h2><p id="slots"></p><div id="photos" class="cards"></div></section>
-  <section><h2>Exhibition</h2><ul id="assignments"></ul><button id="submit">Submit exhibition</button><p id="result" aria-live="polite"></p></section>
+  <section aria-labelledby="pair-title"><h2 id="pair-title">Contrast pair</h2><p>Pick two negatives of one subject in different poses. The pair scores the floored average of both totals and fills one slot.</p><div id="pair-list" class="pairs"></div><button id="make-diptych">Exhibit contrast pair</button></section>
+  <section aria-labelledby="hanging-title"><h2 id="hanging-title">Hanging works</h2><div id="works" class="cards"></div></section>
+  <section><h2>Exhibition</h2><ul id="assignments"></ul><div id="preview"></div><button id="suggest">Preview fill</button> <button id="submit">Submit exhibition</button><p id="result" aria-live="polite"></p></section>
 </main><script type="module" src="main.js"></script></html>
